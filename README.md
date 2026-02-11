@@ -35,7 +35,7 @@ The current page includes examples such as:
 - Download TXT/CSV/JSON files
 - Canvas Drawing Board
 - ContentEditable worksheet input
-- Print as PDF
+- Download PDF button (PDF screenshot of the app)
 - Camera Access
 - Screen Recording (WebM)
 - Download Screen Recording (WebM)
