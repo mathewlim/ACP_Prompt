@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlease the hidden powers (features) of SLS's ACP HTML5 Interactives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+    <div class="logo-banner">
+        <img src="ACP.png" alt="ACP banner logo">
+    </div>
+
+    <div class="hero">
+        <h1>Unlease the hidden powers (features) of SLS's ACP HTML5 Interactives</h1>
+        <p class="subtitle">no coding skills or external dependencies needed</p>
+    </div>
+
+    <div class="micro-guide">
+        <h3>How to use this page</h3>
+        <p>1. Choose a feature from the jump menu.</p>
+        <p>2. Copy the prompt into ACP, modify it, and generate your SLS interactive.</p>
+        <p>3. Reveal JS code only when you need to inspect or adapt it.</p>
+        <p class="updated">Updated Feb 2026</p>
+    </div>
+
+    <div class="feature-nav">
+        <label for="featureJump">Jump to Feature:</label>
+        <select id="featureJump">
+            <option value="">Select a feature...</option>
+        </select>
+    </div>
+
+    <div class="feature">
+        <h2>1. Speech Recognition</h2>
+        <div class="function">
+            <strong>What it does:</strong> Allows students to speak their answers instead of typing. Great for oral assessments, language learning, pronunciation practice, and supporting students with typing difficulties.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a simple speech recognition feature where students can click a button to speak their answer, and the spoken text appears in a text area. Use the Web Speech API."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>const btn = document.getElementById('speakBtn');
+const output = document.getElementById('transcript');
+
+btn.onclick = () => {
+  const recognition = new webkitSpeechRecognition();
+  recognition.onresult = (e) => {
+    output.value = e.results[0][0].transcript;
+  };
+  recognition.start();
+};</pre>
+    </div>
+
+    <div class="feature">
+        <h2>2. Download Txt/CSV/JSON Files</h2>
+        <div class="function">
+            <strong>What it does:</strong> Students can save their work (essays, quiz answers, data) as files on their device and download it as TXT, CSV, or JSON. Perfect for portfolio building, submitting assignments, or keeping records without needing cloud storage.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a function that allows students to download their essay as a TXT file. Include a download button."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>function downloadAsTxt(content, filename = 'essay.txt') {
+  const blob = new Blob([content], { type: 'text/plain' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  link.click();
+}
+
+// Usage
+downloadAsTxt('Student essay...');</pre>
+    </div>
+
+    <div class="feature">
+        <h2>3. Canvas Drawing Board</h2>
+        <div class="function">
+            <strong>What it does:</strong> Provides a digital whiteboard where students can draw diagrams, annotate maps, sketch concepts, or create visual responses. Excellent for math problems, geography tasks, or art activities.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a simple drawing board using HTML canvas where students can draw freehand with their mouse. Include clear canvas and color picker functionality."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>const canvas = document.getElementById('drawCanvas');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+
+canvas.onmousedown = () => drawing = true;
+canvas.onmouseup = () => drawing = false;
+
+canvas.onmousemove = (e) => {
+  if (!drawing) return;
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+};
+
+// Clear canvas
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}</pre>
+    </div>
+
+    <div class="feature">
+        <h2>4. ContentEditable</h2>
+        <div class="function">
+            <strong>What it does:</strong> Turns any part of the webpage into an editable text area. Students can fill in blanks, edit text directly on worksheets, or complete cloze activities without traditional form boxes.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create an interactive worksheet where students can fill in blanks by typing directly into the page. Make specific sections editable and allow downloading the completed worksheet as a text file."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>&lt;div contenteditable="true" class="editable-section"&gt;
+  Type your answer here...
+&lt;/div&gt;
+
+&lt;script&gt;
+function downloadEditedContent() {
+  const content = document.querySelector('.editable-section').innerText;
+  downloadFile(content, 'worksheet.txt', 'text/plain');
+}
+&lt;/script&gt;</pre>
+    </div>
+
+    <div class="feature">
+        <h2>5. Print as PDF</h2>
+        <div class="function">
+            <strong>What it does:</strong> Students can save the webpage as a PDF document for printing or submission. With Print PDF, students can download their drawing from the Canvas Drawing Board or edited text as a PDF into their laptop, Chromebook, or iPad. Perfect for assessment records, parent conferences, or student portfolios.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a 'Save as PDF' button that opens the browser's print dialog, allowing users to save the current page as a PDF. Include print-specific CSS styling."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>function printToPDF() {
+  window.print();
+}
+
+// Add print-specific styles in CSS
+// @media print {
+//   .no-print { display: none; }
+//   body { font-size: 12pt; }
+// }</pre>
+    </div>
+
+    <div class="feature">
+        <h2>6. Confetti/Celebrations</h2>
+        <div class="function">
+            <strong>What it does:</strong> Creates visual celebrations (like confetti animations) when students achieve goals or complete tasks. Boosts motivation and makes learning more engaging and rewarding.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a confetti celebration effect using pure CSS and JavaScript that triggers when a student completes a quiz with 100% score. No external libraries."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>function celebrate() {
+  for (let i = 0; i < 50; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+    confetti.style.animationDelay = Math.random() * 3 + 's';
+    document.body.appendChild(confetti);
+    
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}</pre>
+    </div>
+
+    <div class="feature">
+        <h2>7. Timer/Countdown</h2>
+        <div class="function">
+            <strong>What it does:</strong> Displays a countdown timer for timed activities. Perfect for quick exercises, speed drills, exam simulations, or time management practice.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a 10-second countdown timer that displays the remaining seconds and alerts the student when time is up."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>let timeLeft = 10; // 10 seconds
+
+const timer = setInterval(() => {
+  document.getElementById('timer').innerText = `${timeLeft} seconds`;
+  
+  if (--timeLeft < 0) {
+    clearInterval(timer);
+    alert('Time is up!');
+  }
+}, 1000);</pre>
+    </div>
+
+    <div class="feature">
+        <h2>8. Dark Mode Toggle</h2>
+        <div class="function">
+            <strong>What it does:</strong> Lets students switch between light and dark colour themes. Reduces eye strain, accommodates different lighting conditions, and provides accessibility options.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a dark mode toggle button that switches between light and dark themes using CSS classes."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>const toggleBtn = document.getElementById('darkModeToggle');
+
+toggleBtn.onclick = () => {
+  document.body.classList.toggle('dark');
+};
+
+// CSS
+// body.dark { background: #222; color: #fff; }</pre>
+    </div>
+
+    <div class="feature">
+        <h2>9. Camera Access</h2>
+        <div class="function">
+            <strong>What it does:</strong> Enables students to use their device camera to take photos for assignments. Useful for science observations, art projects, evidence collection, or documenting experiments. This can then later be downloaded as a PDF.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a feature that accesses the device camera and displays the video stream. Include a button to capture a still photo from the stream and display it."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>const video = document.getElementById('video');
+const canvas = document.getElementById('snapshot');
+
+navigator.mediaDevices.getUserMedia({ video: true })
+  .then(stream => {
+    video.srcObject = stream;
+  })
+  .catch(err => {
+    console.error('Camera access denied:', err);
+  });
+
+function capturePhoto() {
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+}</pre>
+    </div>
+
+    <div class="feature">
+        <h2>10. Screen Recording</h2>
+        <div class="function">
+            <strong>What it does:</strong> Students can record their screen and audio as a video. Great for explaining their thought process, creating tutorials, recording presentations, or demonstrating digital work. Screen recordings can only be saved in WebM format. This works on laptops and Chromebooks in modern browsers such as Chrome, Edge, and Firefox, but not on iPad.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a screen recording feature where students can record their screen and save the recording in WebM format only. Include start/stop recording buttons."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>let recorder;
+let chunks = [];
+
+async function startRecording() {
+  const stream = await navigator.mediaDevices.getDisplayMedia({ 
+    video: true, 
+    audio: true 
+  });
+  recorder = new MediaRecorder(stream);
+  
+  recorder.ondataavailable = (e) => chunks.push(e.data);
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'recording.webm';
+    a.click();
+    chunks = [];
+  };
+  
+  recorder.start();
+}
+
+function stopRecording() {
+  recorder.stop();
+}</pre>
+    </div>
+
+    <div class="feature">
+        <h2>11. Download Screen Recording</h2>
+        <div class="function">
+            <strong>What it does:</strong> Allows students to download the recorded screen video by clicking a download button. The download format is WebM only. This works on laptops and Chromebooks in modern browsers such as Chrome, Edge, and Firefox, but not on iPad.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a download button that lets students download their existing screen recording as a WebM file when clicked."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>let recordedBlob = null;
+
+function onRecordingReady(chunks) {
+  recordedBlob = new Blob(chunks, { type: 'video/webm' });
+}
+
+function downloadScreenRecording() {
+  if (!recordedBlob) {
+    alert('No recording available yet.');
+    return;
+  }
+
+  const url = URL.createObjectURL(recordedBlob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'screen-recording.webm';
+  link.click();
+  URL.revokeObjectURL(url);
+}</pre>
+    </div>
+
+    <div class="feature">
+        <h2>12. Simple Charts</h2>
+        <div class="function">
+            <strong>What it does:</strong> Automatically generates bar charts and graphs from data. Helps students visualise statistics, compare results, analyse trends, or present survey findings.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a simple bar chart using canvas that displays student test scores. The chart should draw bars proportional to the scores without using any charting libraries. Include labels for each bar."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>const canvas = document.getElementById('chart');
+const ctx = canvas.getContext('2d');
+const data = [65, 85, 92, 78];
+const labels = ['Test 1', 'Test 2', 'Test 3', 'Test 4'];
+
+data.forEach((value, i) => {
+  const x = i * 80 + 30;
+  const height = value * 2;
+  const y = 250 - height;
+  
+  ctx.fillStyle = '#4CAF50';
+  ctx.fillRect(x, y, 50, height);
+  ctx.fillStyle = '#000';
+  ctx.fillText(value, x + 15, y - 5);
+  ctx.fillText(labels[i], x + 5, 270);
+});</pre>
+    </div>
+
+    <div class="feature">
+        <h2>13. Progressive Reveal</h2>
+        <div class="function">
+            <strong>What it does:</strong> Hides answers or explanations until students click to reveal them. Encourages active thinking before checking answers and supports self-paced learning.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a study guide where answers are hidden by default and revealed when students click 'Show Answer' buttons. Each question should have its own toggle button."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>document.querySelectorAll('.reveal-btn').forEach(btn => {
+  btn.onclick = () => {
+    const answer = btn.nextElementSibling;
+    const isHidden = answer.style.display === 'none';
+    answer.style.display = isHidden ? 'block' : 'none';
+    btn.innerText = isHidden ? 'Hide Answer' : 'Show Answer';
+  };
+});</pre>
+    </div>
+
+    <div class="feature">
+        <h2>14. Random Question Generator</h2>
+        <div class="function">
+            <strong>What it does:</strong> Randomly assigns ten questions from a larger question list each time. Provides varied practice, prevents memorisation of question order, and reduces copying between students.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a random question assignment that shows 10 questions chosen at random from a larger list whenever the page loads. Ensure no duplicate questions appear."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>const questionBank = [
+  { q: "What is 2+2?", a: "4" },
+  { q: "Capital of France?", a: "Paris" },
+  // ... 48 more questions
+];
+
+function assignRandomQuestions(questionList, numberToAssign = 10) {
+  const shuffled = [...questionList].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, numberToAssign);
+}
+
+const assignedQuestions = assignRandomQuestions(questionBank, 10);</pre>
+    </div>
+
+    <div class="feature">
+        <h2>15. Text to Speech</h2>
+        <div class="function">
+            <strong>What it does:</strong> Reads text aloud using the computer’s built-in voice. Supports Chinese by default on most systems. Malay and Tamil are supported only if the relevant language pack and text-to-speech voice are installed in the operating system. Supports struggling readers, language learners, auditory learners, and students with visual impairments or dyslexia.
+        </div>
+        <div class="prompt-label">Prompt to Authoring Copilot:</div>
+        <div class="prompt-text">"Create a read-aloud feature where clicking a button reads the selected text on the page using the browser's text-to-speech API. Include controls for rate and pitch."</div>
+        <div class="code-label">Code Snippet:</div>
+        <pre>function speakText(text, rate = 1, pitch = 1) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = rate;
+  utterance.pitch = pitch;
+  speechSynthesis.speak(utterance);
+}
+
+// Usage
+document.getElementById('readBtn').onclick = () => {
+  const text = document.getElementById('content').innerText;
+  speakText(text, 1, 1);
+};
+
+// Stop speaking
+function stopSpeaking() {
+  speechSynthesis.cancel();
+}</pre>
+    </div>
+
+    <div class="footer">
+        <p>These features are not exhaustive. Do give your feedback and suggestions</p>
+        <p class="credit">Created by Mathew Lim for the SLS Community</p>
+    </div>
+    <button id="backToTop" class="top-btn" type="button">↑ Top</button>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
