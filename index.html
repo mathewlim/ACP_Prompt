@@ -20,8 +20,8 @@
         <h3>How to use this page</h3>
         <p>1. Choose a feature from the jump menu.</p>
         <p>2. Copy the prompt into ACP, modify it, and generate your SLS interactive.</p>
-        <p>3. Reveal JS code only when you need to inspect or adapt it.</p>
-        <p class="updated">Updated Feb 2026</p>
+        <p>3. Click Sample Interactive to try a minimal working version, and reveal JS code only when you need to inspect or adapt it.</p>
+        <p class="updated">Updated June 2026</p>
     </div>
 
     <div class="feature-nav">
@@ -39,13 +39,40 @@
         <div class="prompt-label">Prompt to Authoring Copilot:</div>
         <div class="prompt-text">"Create a simple speech recognition feature where students can click a button to speak their answer, and the spoken text appears in a text area. Use the Web Speech API."</div>
         <div class="code-label">Code Snippet:</div>
-        <pre>const btn = document.getElementById('speakBtn');
+        <pre>const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const btn = document.getElementById('speakBtn');
 const output = document.getElementById('transcript');
+const status = document.getElementById('status');
 
-btn.onclick = () => {
-  const recognition = new webkitSpeechRecognition();
+btn.onclick = async () => {
+  if (!SpeechRecognition) {
+    status.textContent = 'Speech recognition is not available in this browser.';
+    return;
+  }
+
+  if (!window.isSecureContext) {
+    status.textContent = 'Use HTTPS or localhost for microphone access.';
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((track) => track.stop());
+  } catch (error) {
+    status.textContent = 'Microphone permission was blocked.';
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-SG';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
   recognition.onresult = (e) => {
     output.value = e.results[0][0].transcript;
+  };
+  recognition.onerror = (e) => {
+    status.textContent = 'Speech recognition stopped: ' + e.error;
   };
   recognition.start();
 };</pre>
@@ -200,24 +227,31 @@ toggleBtn.onclick = () => {
     <div class="feature">
         <h2>9. Camera Access</h2>
         <div class="function">
-            <strong>What it does:</strong> Enables students to use their device camera to take photos for assignments. Useful for science observations, art projects, evidence collection, or documenting experiments. This can then later be downloaded as a PDF.
+            <strong>What it does:</strong> Enables students to use their device camera to take photos for assignments. Useful for science observations, art projects, evidence collection, or documenting experiments.
         </div>
         <div class="prompt-label">Prompt to Authoring Copilot:</div>
         <div class="prompt-text">"Create a feature that accesses the device camera and displays the video stream. Include a button to capture a still photo from the stream and display it."</div>
         <div class="code-label">Code Snippet:</div>
         <pre>const video = document.getElementById('video');
 const canvas = document.getElementById('snapshot');
+const captureBtn = document.getElementById('captureBtn');
 
 navigator.mediaDevices.getUserMedia({ video: true })
   .then(stream => {
     video.srcObject = stream;
+    video.onloadedmetadata = () => {
+      captureBtn.disabled = false;
+    };
   })
   .catch(err => {
     console.error('Camera access denied:', err);
   });
 
 function capturePhoto() {
+  if (video.readyState < 2) return;
   const ctx = canvas.getContext('2d');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
   ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 }</pre>
     </div>
@@ -357,22 +391,26 @@ const assignedQuestions = assignRandomQuestions(questionBank, 10);</pre>
     <div class="feature">
         <h2>15. Text to Speech</h2>
         <div class="function">
-            <strong>What it does:</strong> Reads text aloud using the computer’s built-in voice. Supports Chinese by default on most systems. Malay and Tamil are supported only if the relevant language pack and text-to-speech voice are installed in the operating system. Supports struggling readers, language learners, auditory learners, and students with visual impairments or dyslexia.
+            <strong>What it does:</strong> Reads text aloud using the computer's built-in voice. Supports Chinese by default on most systems. Malay and Tamil are supported only if the relevant language pack and text-to-speech voice are installed in the operating system. Supports struggling readers, language learners, auditory learners, and students with visual impairments or dyslexia.
         </div>
         <div class="prompt-label">Prompt to Authoring Copilot:</div>
-        <div class="prompt-text">"Create a read-aloud feature where clicking a button reads the selected text on the page using the browser's text-to-speech API. Include controls for rate and pitch."</div>
+        <div class="prompt-text">"Create a read-aloud feature where clicking a button reads selected English or Chinese text using the browser's text-to-speech API. Include controls for language, installed voice selection, and reading rate. Do not use any CDN or external library."</div>
         <div class="code-label">Code Snippet:</div>
-        <pre>function speakText(text, rate = 1, pitch = 1) {
+        <pre>function speakText(text, voice, lang = 'en-SG', rate = 1) {
   const utterance = new SpeechSynthesisUtterance(text);
+  if (voice) utterance.voice = voice;
+  utterance.lang = lang;
   utterance.rate = rate;
-  utterance.pitch = pitch;
   speechSynthesis.speak(utterance);
 }
 
 // Usage
 document.getElementById('readBtn').onclick = () => {
-  const text = document.getElementById('content').innerText;
-  speakText(text, 1, 1);
+  const voices = speechSynthesis.getVoices();
+  const voiceName = document.getElementById('voiceSelect').value;
+  const selectedVoice = voices.find(voice => voice.name === voiceName);
+  const text = document.getElementById('content').value;
+  speakText(text, selectedVoice, selectedVoice?.lang || 'en-SG', 1);
 };
 
 // Stop speaking
@@ -385,7 +423,7 @@ function stopSpeaking() {
         <p>These features are not exhaustive. Do give your feedback and suggestions</p>
         <p class="credit">Created by Mathew Lim for the SLS Community</p>
     </div>
-    <button id="backToTop" class="top-btn" type="button">↑ Top</button>
+    <button id="backToTop" class="top-btn" type="button">Top</button>
     <script src="script.js"></script>
 </body>
 </html>
